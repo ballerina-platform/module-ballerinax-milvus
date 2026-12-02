@@ -60,7 +60,12 @@ ballerina {
 }
 
 configurations {
-    externalJars
+    externalJars {
+        // Pick the JRE variant of dependencies that publish both Android and JRE variants (guava)
+        attributes {
+            attribute(TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE, objects.named(TargetJvmEnvironment, TargetJvmEnvironment.STANDARD_JVM))
+        }
+    }
     jbalTools
     ballerinaStdLibs
 }
@@ -79,7 +84,7 @@ dependencies {
     externalJars(group: 'io.grpc', name: 'grpc-netty-shaded', version: "${grpcVersion}") {
         transitive = false
     }
-    externalJars(group: 'com.google.guava', name: 'guava', version: "${guavaVersion}", ext: 'jar') {
+    externalJars(group: 'com.google.guava', name: 'guava', version: "${guavaVersion}") {
         transitive = false
     }
     externalJars(group: 'io.grpc', name: 'grpc-core', version: "${grpcVersion}") {
